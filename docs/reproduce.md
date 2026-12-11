@@ -65,8 +65,8 @@ python scripts/demo.py --org $ORG
 
 ```json
 {"seeded_version": 1, "default_weights": {"industry_fit": 25, "need_clarity": 20, "scale_fit": 15, "urgency": 15, "decision_access": 15, "source_quality": 10}}
-{"before": {"version": 1, "sample_size": 200, "counts": {"A": 5, "B": 52, "C": 91, "D": 52}, "total": 200, "incomplete": 10, "score_mean": 49.69, ...},
- "after":  {"version": 2, "sample_size": 200, "counts": {"A": 8, "B": 57, "C": 85, "D": 50}, "total": 200, "incomplete": 12, "score_mean": 50.87, ...}}
+{"before": {"version": 1, "sample_size": 200, "counts": {"A": 5, "B": 50, "C": 99, "D": 46}, "total": 200, ...},
+ "after":  {"version": 2, "sample_size": 200, "counts": {"A": 7, "B": 57, "C": 89, "D": 47}, "total": 200, ...}}
 sai_output rows=240 versions=1..1 (history kept, nothing recomputed)
 ```
 

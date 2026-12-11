@@ -240,7 +240,7 @@ def output_history(session: Session, org_id: uuid.UUID, lead_id: uuid.UUID) -> l
             SaiOutputRow.lead_id == lead_id,
             SaiOutputRow.deleted_at.is_(None),
         )
-        .order_by(SaiOutputRow.created_at.desc(), SaiOutputRow.id.desc())
+        .order_by(SaiOutputRow.created_at.desc(), SaiOutputRow.scorecard_version.desc())
     ).scalars()
     return [
         {
@@ -290,7 +290,7 @@ def simulate(
         session.execute(
             select(SaiOutputRow)
             .where(SaiOutputRow.org_id == org_id, SaiOutputRow.deleted_at.is_(None))
-            .order_by(SaiOutputRow.created_at.desc(), SaiOutputRow.id.desc())
+            .order_by(SaiOutputRow.created_at.desc(), SaiOutputRow.lead_id.desc())
             .limit(sample_size)
         ).scalars()
     )

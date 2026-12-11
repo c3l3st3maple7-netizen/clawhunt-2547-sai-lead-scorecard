@@ -127,6 +127,7 @@ curl -sS -X POST 'localhost:8080/api/sai/scorecards/2/simulate' \
 ```
 
 - 样本 = 该组织最近 `sample_size`（默认 200，最多 2000）条 `sai_output` 的 **raw** 等级，按路径里的 `{version}` 权重重算，不改写任何已存分数。
+- 排序为 `created_at DESC, lead_id DESC`：同一批次写入的 `created_at` 相同，用 `lead_id` 作确定性次序，同一数据集重跑得到同一份样本与分布（`tests/test_demo.py` 断言）。
 - `counts` 恒含 A/B/C/D 四档，**合计 = sample_size**（无样本时 0/0/0/0）。
 - raw 里读不出的等级按 `null` 处理（走 `null_policy`，计入 `incomplete`），不会猜。
 - 角色来自网关注入的 `X-Role` 头；缺省视为 `sales`（默认拒绝），`supervisor`/`group_admin`/`admin` 放行。
