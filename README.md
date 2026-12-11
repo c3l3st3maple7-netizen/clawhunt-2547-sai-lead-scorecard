@@ -6,7 +6,7 @@
 
 - 后端：Python 3.11+ / FastAPI / SQLAlchemy 2 / Alembic / PostgreSQL 16（不依赖 pgvector、不装任何扩展）
 - 表：`sai_scorecard`（版本化评分卡）、`sai_output`（AI 原始输出与程序算分分开存放）
-- 测试：57 例，含属性测试（Hypothesis）；真实 PostgreSQL 16.4 上运行
+- 测试：59 例，含属性测试（Hypothesis）；真实 PostgreSQL 16.4 上运行
 - 交付物：本仓库（代码 + 迁移 + 默认评分卡种子 + README + `docs/test-results.txt`）
 
 ---
@@ -178,7 +178,7 @@ docs/test-results.txt  真实运行输出
 | 3 | 改版后历史 score / scorecard_version 不变 | 版本来回新增、`sai_output` 只插不改 | `test_history.py::test_ac3_stored_output_is_untouched_by_a_new_version`、`::test_ac3_history_endpoint_shows_both_versions`、`::test_ac3_revision_creates_a_new_version_not_an_update` |
 | 4 | simulate 返回 A/B/C/D 四档数量，合计 = 样本数 | `service.simulate` 逐条重算后汇总 | `test_api.py::test_ac4_simulate_counts_add_up_to_the_sample_size`、`::test_ac4_simulate_uses_at_most_200_of_the_latest_leads`、`::test_ac4_simulate_on_an_empty_org_returns_zero_counts`、`::test_simulate_uses_the_version_in_the_path`、`::test_simulate_is_supervisor_only` |
 
-实测：`57 passed in 19.86s`，ruff `All checks passed!`，mypy `Success: no issues found in 16 source files`，`alembic check` → `No new upgrade operations detected.`（原始输出见 `docs/test-results.txt`）。
+实测：`59 passed in 18.78s`，ruff `All checks passed!`，mypy `Success: no issues found in 17 source files`，`alembic check` → `No new upgrade operations detected.`（原始输出见 `docs/test-results.txt`）。
 
 ---
 

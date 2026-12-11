@@ -30,8 +30,8 @@ sh scripts/test.sh
 
 ```
 All checks passed!
-Success: no issues found in 16 source files
-57 passed in 19.86s
+Success: no issues found in 17 source files
+59 passed in 18.78s
 ```
 
 ## 3. 手工走一遍四类验收
