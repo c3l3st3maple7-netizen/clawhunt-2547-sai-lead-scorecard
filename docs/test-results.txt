@@ -1,6 +1,6 @@
 # Test results — clawhunt-2547-sai-lead-scorecard
 # 2026-12-11 22:40 KST · real PostgreSQL 16.4 (TCP + SCRAM-SHA-256) · Python 3.12.16
-# command: PYTHON=/workspace/bounty-work/.venv-poc/bin/python sh scripts/test.sh
+# command: sh scripts/test.sh   (local PostgreSQL 16.4 via scripts/pg_start.sh)
 # versions: fastapi 0.165.0, SQLAlchemy 2.1.9, alembic 1.20.1, psycopg 3.3.9,
 #           pydantic 2.14.4, pytest 9.2.0, hypothesis 6.170.28, ruff 0.17.6, mypy 2.4.1
 

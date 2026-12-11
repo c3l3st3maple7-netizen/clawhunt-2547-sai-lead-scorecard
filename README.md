@@ -1,3 +1,5 @@
+![ci](https://github.com/c3l3st3maple7-netizen/clawhunt-2547-sai-lead-scorecard/actions/workflows/ci.yml/badge.svg)
+
 # 线索初判评分卡配置与程序算分（S5-SAI-013）
 
 会员空间平台 · Stage v AI 辅助工具 · 招商 AI。AI 只给每个维度的等级（1–5），**分数永远由程序按版本化评分卡计算**；评分卡改版生成新版本，历史结果不重算。
